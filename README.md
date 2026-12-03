@@ -19,7 +19,7 @@ I build practical tools, machine learning models and LLM agents, and I'm availab
 
 | # | Project | What it does | Tech | Status |
 | --- | --- | --- | --- | --- |
-| 01 | _Coming soon_ | | | Planned |
+| 01 | [depot-tools](projects/01-depot-tools/) | Validates shipping container numbers (ISO 6346) one at a time or from CSV files, with clear reasons for invalid numbers. The first of a set of tools for a container depot. | Python, argparse, csv, pytest | Validator done; more tools planned |
 
 Each project lives in [`projects/`](projects/) with its own README covering the problem, a demo, how to run it and what I learned.
 
