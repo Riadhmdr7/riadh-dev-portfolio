@@ -1,0 +1,4 @@
+# Real depot data never goes in git: only made-up files in sample_data/
+data/
+*.xlsx
+*.xls
