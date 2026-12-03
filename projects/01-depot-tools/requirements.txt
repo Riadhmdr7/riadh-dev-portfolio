@@ -1,0 +1,2 @@
+# The tools use only the standard library; this is for running the tests.
+pytest==9.2.0

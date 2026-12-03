@@ -1,0 +1,11 @@
+container_no,arrival_date,notes
+CSQU3054383,2026-01-05,standard example
+tstu0000014,2026-01-05,lowercase
+ABCJ-000001-0,2026-01-06,hyphens
+XYZZ 000001 0,2026-01-06,spaces
+TSTU0000020,2026-01-07,check digit 0 (remainder 10)
+TSTU0000015,2026-01-07,wrong check digit
+CSQU3045383,2026-01-08,swapped digits typo
+CSQX3054383,2026-01-08,bad category letter
+CSQU305438,2026-01-09,missing a digit
+,2026-01-09,empty cell
