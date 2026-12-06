@@ -1,0 +1,154 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1c2330;
+  --muted: #667085;
+  --border: #d9dee7;
+  --accent: #2f6fed;
+  --bar: #9db4d6;
+  --compare: #f2a93b;
+  --write: #e5484d;
+  --done: #3fa672;
+  --cell: #ffffff;
+  --wall: #2b3445;
+  --mud: #c9a26b;
+  --frontier: #bcd6ff;
+  --visited: #6fa3f7;
+  --path: #f2c230;
+  --start: #3fa672;
+  --goal: #e5484d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161d;
+    --panel: #1b212b;
+    --text: #e6e9ef;
+    --muted: #98a2b3;
+    --border: #2e3745;
+    --accent: #6c9cff;
+    --bar: #51688c;
+    --cell: #232b38;
+    --wall: #0a0d12;
+    --mud: #8a6a3c;
+    --frontier: #2f4a78;
+    --visited: #4477cc;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+h3 { font-size: 13px; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+nav { display: flex; gap: 4px; }
+.docs { margin-left: auto; color: var(--accent); }
+
+button, select {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary,
+button[aria-selected="true"],
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+
+.stage, aside {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.toolbar, .group, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tools { gap: 4px; }
+.playback { margin-top: 12px; }
+label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+label select, label input { color: var(--text); }
+[hidden] { display: none !important; }
+
+.view { margin-top: 14px; }
+
+#bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 340px;
+  padding-top: 4px;
+}
+.bar {
+  flex: 1;
+  min-width: 2px;
+  background: var(--bar);
+  border-radius: 3px 3px 0 0;
+}
+.bar.compare { background: var(--compare); }
+.bar.write { background: var(--write); }
+.bar.done { background: var(--done); }
+
+#grid {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; border: 1px solid var(--border); }
+.swatch.wall { background: var(--wall); }
+.swatch.mud { background: var(--mud); }
+.swatch.frontier { background: var(--frontier); }
+.swatch.visited { background: var(--visited); }
+.swatch.path { background: var(--path); }
+
+.muted { color: var(--muted); font-variant-numeric: tabular-nums; }
+#message { min-height: 1.5em; margin: 10px 0 0; }
+#message.error { color: var(--write); }
+
+aside table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+aside th, aside td { text-align: left; padding: 4px 0; border-bottom: 1px solid var(--border); }
+aside th { font-weight: 500; color: var(--muted); width: 40%; }
+aside td { font-family: ui-monospace, Consolas, monospace; }
+aside ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+aside li + li { margin-top: 4px; }
+
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }

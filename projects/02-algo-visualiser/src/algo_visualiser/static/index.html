@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms Visualiser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Algorithms Visualiser</h1>
+    <nav role="tablist" aria-label="Algorithm family">
+      <button role="tab" id="tab-sorting" data-view="sorting" aria-selected="true">Sorting</button>
+      <button role="tab" id="tab-pathfinding" data-view="pathfinding" aria-selected="false">Pathfinding</button>
+    </nav>
+    <a class="docs" href="docs">API docs</a>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="toolbar">
+        <label>Algorithm
+          <select id="algorithm"></select>
+        </label>
+
+        <span class="group" data-for="sorting">
+          <label>Size
+            <input type="range" id="size" min="5" max="64" value="32">
+          </label>
+          <label>Start as
+            <select id="order">
+              <option value="random">Random</option>
+              <option value="sorted">Sorted</option>
+              <option value="reversed">Reversed</option>
+              <option value="nearly">Nearly sorted</option>
+            </select>
+          </label>
+          <button id="new-array">New list</button>
+        </span>
+
+        <span class="group" data-for="pathfinding" hidden>
+          <span class="tools" role="radiogroup" aria-label="Drawing tool">
+            <button data-tool="wall" aria-pressed="true">Wall</button>
+            <button data-tool="mud" aria-pressed="false">Mud</button>
+            <button data-tool="erase" aria-pressed="false">Erase</button>
+            <button data-tool="start" aria-pressed="false">Start</button>
+            <button data-tool="goal" aria-pressed="false">Goal</button>
+          </span>
+          <button id="random-grid">Random walls</button>
+          <button id="clear-grid">Clear</button>
+        </span>
+      </div>
+
+      <div id="sorting-view" class="view">
+        <div id="bars" aria-label="The list being sorted"></div>
+      </div>
+      <div id="pathfinding-view" class="view" hidden>
+        <canvas id="grid" aria-label="The grid being searched"></canvas>
+        <p class="legend">
+          <span><i class="swatch wall"></i>wall</span>
+          <span><i class="swatch mud"></i>mud (costs 5)</span>
+          <span><i class="swatch frontier"></i>queued</span>
+          <span><i class="swatch visited"></i>expanded</span>
+          <span><i class="swatch path"></i>route</span>
+        </p>
+      </div>
+
+      <div class="toolbar playback">
+        <button id="run" class="primary">Run</button>
+        <button id="pause" disabled>Pause</button>
+        <button id="step" disabled>Step</button>
+        <button id="end">Skip to end</button>
+        <button id="reset" disabled>Reset</button>
+        <label>Speed
+          <input type="range" id="speed" min="0" max="100" value="45">
+        </label>
+        <span id="progress" class="muted"></span>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <aside>
+      <h2 id="info-name"></h2>
+      <p id="info-summary"></p>
+      <table>
+        <tbody>
+          <tr><th>Best</th><td id="info-best"></td></tr>
+          <tr><th>Average</th><td id="info-average"></td></tr>
+          <tr><th>Worst</th><td id="info-worst"></td></tr>
+          <tr><th>Space</th><td id="info-space"></td></tr>
+        </tbody>
+      </table>
+      <ul id="info-notes"></ul>
+
+      <h3>This run</h3>
+      <dl id="stats"></dl>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

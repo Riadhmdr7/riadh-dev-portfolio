@@ -1,0 +1,7 @@
+# The app
+fastapi==0.165.2
+uvicorn==0.55.0
+
+# The tests (httpx2 is what FastAPI's test client uses to call the API)
+pytest==9.2.0
+httpx2==2.18.0
